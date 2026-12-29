@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="itscroll"
+version="1.0.0"
+displayName="IT Scroll Take"
+authors="jssda"
+description='''
+Client-side tweak for the Integrated Terminals storage terminal:
+hold Ctrl and scroll the mouse wheel down over an item to pull one item per notch
+into your inventory, like AE2's terminal scroll extraction. The grid no longer
+scrolls or changes the selected quantity while Ctrl is held.
+'''
+
+[[mixins]]
+config="itscroll.mixins.json"
+
+[[dependencies.itscroll]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.itscroll]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.itscroll]]
+    modId="integratedterminals"
+    type="required"
+    versionRange="[1.11.0,)"
+    ordering="AFTER"
+    side="CLIENT"

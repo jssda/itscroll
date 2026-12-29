@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.jssd.itscroll.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "IngredientTabShiftMixin"
+  ],
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
