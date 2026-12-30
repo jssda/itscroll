@@ -6,6 +6,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import org.cyclops.cyclopscore.client.gui.component.input.WidgetTextFieldExtended;
 import org.cyclops.integratedterminals.client.gui.container.ContainerScreenTerminalStorage;
 import org.cyclops.integratedterminals.core.terminalstorage.TerminalStorageTabIngredientComponentClient;
 import org.cyclops.integratedterminals.core.terminalstorage.slot.TerminalStorageSlotIngredient;
@@ -71,10 +72,14 @@ public final class ClientEvents {
             ForceShift.set(false);
         }
         if (handled) {
-            // Release any focused widget (e.g. the search box auto-focused by ID Terminal Tweaks)
-            // so the terminal stops capturing keyboard input until the player clicks the box again.
-            // clearFocus() alone only flips the widget's focused flag and leaves Screen.focused
-            // pointing at it, so the screen would still route key/char events to the search box.
+            // IT (and ID Terminal Tweaks) focus the search box by calling fieldSearch.setFocused(true)
+            // directly, leaving Screen.focused == null - so both Screen.clearFocus() and
+            // Screen.setFocused(null) were no-ops and the box kept taking typed characters
+            // (IT's charTyped checks fieldSearch.isFocused()). Unfocus the widget itself.
+            WidgetTextFieldExtended search = screen.getFieldSearch();
+            if (search != null && search.isFocused()) {
+                search.setFocused(false);
+            }
             screen.setFocused((GuiEventListener) null);
             event.setCanceled(true);
         }
