@@ -70,6 +70,9 @@ public final class ClientEvents {
             ForceShift.set(false);
         }
         if (handled) {
+            // Release any focused widget (e.g. the search box auto-focused by ID Terminal Tweaks)
+            // so the terminal stops capturing keyboard input until the player clicks the box again.
+            screen.clearFocus();
             event.setCanceled(true);
         }
     }
