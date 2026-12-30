@@ -14,7 +14,7 @@ import org.cyclops.integratedterminals.inventory.container.ContainerTerminalStor
 import java.util.Optional;
 
 /**
- * Ctrl + wheel-down over an item in the storage terminal grid = move 1 item into the player
+ * Shift + wheel-down over an item in the storage terminal grid = move 1 item into the player
  * inventory (AE2-style quick pull). Handled before the screen sees the scroll, so the grid
  * neither scrolls nor changes the "selected quantity".
  */
@@ -28,7 +28,7 @@ public final class ClientEvents {
         if (!(event.getScreen() instanceof ContainerScreenTerminalStorage<?, ?> screen)) {
             return;
         }
-        if (!Screen.hasControlDown()) {
+        if (!Screen.hasShiftDown()) {
             return;
         }
         // Positive deltaY = wheel up; only wheel down pulls items out (matches AE2's direction).

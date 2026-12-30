@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * While ForceShift is active (only during our Ctrl+scroll handler), make
+ * While ForceShift is active (only during our Shift+scroll handler), make
  * TerminalStorageTabIngredientComponentClient#handleClick believe Shift is held,
  * so it picks the STORAGE_QUICK_MOVE_INCREMENTAL branch and sends the real packet.
  */

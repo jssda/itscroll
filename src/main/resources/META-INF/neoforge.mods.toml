@@ -4,14 +4,14 @@ license="MIT"
 
 [[mods]]
 modId="itscroll"
-version="1.0.0"
+version="1.1.0"
 displayName="IT Scroll Take"
 authors="jssda"
 description='''
 Client-side tweak for the Integrated Terminals storage terminal:
-hold Ctrl and scroll the mouse wheel down over an item to pull one item per notch
+hold Shift and scroll the mouse wheel down over an item to pull one item per notch
 into your inventory, like AE2's terminal scroll extraction. The grid no longer
-scrolls or changes the selected quantity while Ctrl is held.
+scrolls or changes the selected quantity while Shift is held.
 '''
 
 [[mixins]]
