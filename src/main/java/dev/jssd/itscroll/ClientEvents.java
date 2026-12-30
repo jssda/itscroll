@@ -1,5 +1,6 @@
 package dev.jssd.itscroll;
 
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -72,7 +73,9 @@ public final class ClientEvents {
         if (handled) {
             // Release any focused widget (e.g. the search box auto-focused by ID Terminal Tweaks)
             // so the terminal stops capturing keyboard input until the player clicks the box again.
-            screen.clearFocus();
+            // clearFocus() alone only flips the widget's focused flag and leaves Screen.focused
+            // pointing at it, so the screen would still route key/char events to the search box.
+            screen.setFocused((GuiEventListener) null);
             event.setCanceled(true);
         }
     }
